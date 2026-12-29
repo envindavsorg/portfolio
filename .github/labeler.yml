@@ -6,7 +6,7 @@
 #
 # Rappel : le workflow est déclenché par `pull_request_target`, donc l'action lit
 # CE fichier depuis la branche de base. Une modification n'a d'effet qu'une fois
-# fusionnée dans master.
+# fusionnée dans main.
 
 contenu:
   - changed-files:
