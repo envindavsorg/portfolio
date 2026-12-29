@@ -1,83 +1,110 @@
-<p align="center">
-  <a href="https://www.cuzeacflorin.fr">
-    <img src="https://www.cuzeacflorin.fr/images/github.webp" alt="Cuzeac Florin" height="64">
-    <h3 align="center">Cuzeac Florin</h3>
-  </a>
-</p>
+<div align="center">
 
-<p align="center">
-  Imagine, code, crée, inspire.
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/header-dark.svg">
+  <img src=".github/assets/header-light.svg" width="100%" alt="cuzeacflorin.fr">
+</picture>
 
----
+every little pixel counts
 
-# [cuzeacflorin.fr](https://cuzeacflorin.fr)
+<br>
 
-Un portfolio développeur minimaliste et pixel-perfect, avec une bibliothèque de composants
-et un blog pour présenter mon travail en tant que développeur frontend.
+my portfolio, with the articles i write,<br>
+the components i share and small tools for the web.
 
-Une petite démo ? [C'est par ici !](https://cuzeacflorin.fr)
+[visit](https://cuzeacflorin.fr/en) &nbsp;·&nbsp; [features](#features) &nbsp;·&nbsp; [components](#components) &nbsp;·&nbsp; [development](#development)
 
-<br/>
+<br>
 
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D25.2.0-brightgreen?logo=node.js)](https://nodejs.org/)
-[![React Version](https://img.shields.io/badge/react-19.2.0-61DAFB?logo=react)](https://react.dev/)
-[![Next.js Version](https://img.shields.io/badge/next.js-16.0.10-000000?logo=next.js)](https://nextjs.org/)
-[![Tailwind CSS](https://img.shields.io/badge/tailwindcss-4.1.18-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
-[![pnpm Version](https://img.shields.io/badge/pnpm-%3E%3D10.26.0-F69220?logo=pnpm)](https://pnpm.io/)
-[![License](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
+<a href="https://cuzeacflorin.fr/en">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/home-dark.webp">
+  <img src=".github/assets/home-light.webp" width="840" alt="the home page of the site, with a handwritten bonjour above a portrait and the name florin cuzeac">
+</picture>
+</a>
 
-<br/>
+<sub>next.js &nbsp;·&nbsp; react &nbsp;·&nbsp; typescript &nbsp;·&nbsp; tailwind css &nbsp;·&nbsp; base ui</sub>
 
-## Présentation
+&nbsp;
 
-### Stack technique
+</div>
 
-- React +19
-- Next.js +16
-- Tailwind CSS +4
-- TypeScript +5
-- shadcn/ui
+## features
 
-### Fonctionnalités principales
+- **about me** &nbsp; my [projects](https://cuzeacflorin.fr/en/projects), my [experience](https://cuzeacflorin.fr/en/experience) and my [cv](https://cuzeacflorin.fr/en/cv), to print or to download. the home page can also send it by email, and shows my github activity.
+- **articles** &nbsp; [what i learned](https://cuzeacflorin.fr/en/articles) along the way, sorted by topic and by series.
+- **components** &nbsp; [react components](https://cuzeacflorin.fr/en/components) to try on the page, then to install with the shadcn cli.
+- **tools** &nbsp; [fourteen small tools](https://cuzeacflorin.fr/en/utils) for the web: regex, json, jwt, cron, contrast, colors, hashes and more.
+- **two languages** &nbsp; french at the root, english under `/en`, down to the main feeds and the social cards.
+- **search** &nbsp; `⌘K` opens it from anywhere. it looks in the titles, the topics and the first lines of the articles, components and tools, and forgives accents and typos.
+- **plain text** &nbsp; every article, component and tool has a markdown version, listed in [llms.txt](https://cuzeacflorin.fr/llms.txt). rss and json feeds are there too.
+- **offline** &nbsp; the site can be installed, and it keeps pages you opened to show them again without a network.
+- **light** &nbsp; the [weight of the pages](https://cuzeacflorin.fr/en/weight) is measured in a real browser and published. the tests fail when one of the main pages goes over its limit.
+- **accessible** &nbsp; the tests check the main pages with axe, and fail when it finds a violation.
 
-- Design épuré et moderne, axé sur l'ergonomie
-- Interface responsive, adaptée à tous les écrans
-- Accessibilité en priorité
-- Performance optimisée avec [Lighthouse](https://developers.google.com/speed/pagespeed/insights/)
-- Chargement rapide grâce à [Next.js](https://nextjs.org) et [Vercel](https://vercel.com)
-- Optimisation des images avec [Next.js Image](https://nextjs.org/docs/api-reference/next/image)
-- Animations fluides avec [Motion](https://motion.dev)
-- Mode sombre avec détection des préférences système
-- Construit avec [shadcn/ui](https://ui.shadcn.com)
-- Icônes [Phosphor Icons](https://phosphoricons.com)
-- Documentation avec [Fumadocs](https://fumadocs.dev)
-- Thèmes clair et sombre
-- Intégration vCard pour enregistrer le contact facilement
-- SEO optimisé : [schéma JSON-LD](https://json-ld.org), sitemap, robots
-- Compatible IA avec [/llms.txt](https://llmstxt.org)
-- PWA installable
+## components
 
-## Licence
+three components can be added to any project that uses shadcn/ui:
 
-Sous licence [MIT](./LICENSE).
+| component                                                                                      | what it does                                             |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [`theme-switcher`](https://cuzeacflorin.fr/en/components/theme-switcher-component)             | picks the system, light or dark theme, with next-themes. |
+| [`apple-hello-effect`](https://cuzeacflorin.fr/en/components/writing-effect-inspired-by-apple) | writes "bonjour" by hand, like the hello of apple.       |
+| [`flip-sentences`](https://cuzeacflorin.fr/en/components/flip-sentences-component)             | goes through a list of sentences, one after the other.   |
 
-## Crédits
+declare the registry once, then add the one you want:
 
-- [React](https://react.dev)
-- [Next.js](https://nextjs.org)
-- [Tailwind CSS](https://tailwindcss.com)
-- [Radix UI](https://www.radix-ui.com)
-- [Motion](https://motion.dev)
-- [shadcn/ui](https://ui.shadcn.com)
-- [Fumadocs](https://fumadocs.dev)
-- [Phosphor Icons](https://phosphoricons.com)
-- [Vercel](https://vercel.com)
-- Et toutes les autres librairies open-source utilisées dans `package.json`
+```sh
+npx shadcn@latest registry add "@envindavsorg=https://cuzeacflorin.fr/r/{name}.json"
+npx shadcn@latest add @envindavsorg/theme-switcher
+```
 
-<br/>
-<br/>
+## development
 
-<p align="center">
-    Cuzeac Florin - 2025
-</p>
+you need node 24 and pnpm 10.
+
+```sh
+git clone https://github.com/envindavsorg/portfolio.git
+cd portfolio
+pnpm install
+echo "GITHUB_API_TOKEN=your-token" > .env.local
+pnpm dev
+```
+
+the site opens on `http://localhost:1408`. the token is the only variable it needs to start: with a wrong one it still runs, without its github numbers.
+
+| command               | what it does                                                                             |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| `pnpm build`          | builds the site for production.                                                          |
+| `pnpm preview`        | builds it, then serves it on port 1408.                                                  |
+| `pnpm types`          | checks the types.                                                                        |
+| `pnpm check`          | checks the code with biome. `pnpm fix` also repairs it.                                  |
+| `pnpm test`           | runs the unit tests.                                                                     |
+| `pnpm test:e2e`       | tests the site in a real browser. it needs `pnpm exec playwright install chromium` once. |
+| `pnpm registry:build` | rebuilds the components that others can install.                                         |
+
+the other variables are optional, and go in `.env.local` too:
+
+| variable                                                                                            | what it turns on                                                                |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `GITHUB_USERNAME`, `GITHUB_REPO_NAME`                                                               | the github activity of this account, and the last commit of this repository.    |
+| `RESEND_API_KEY`                                                                                    | sending the cv by email.                                                        |
+| `DATABASE_URL`, `BETTER_AUTH_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `ADMIN_GITHUB_ID` | the private space where i edit the content. nobody gets in when one is missing. |
+
+the private space also needs a postgres database, prepared once with `migrations/0001_better_auth.sql`, and the first two variables to save.
+
+the texts are in `src/content`, in french, with their english version in the `en` folder next to them. the labels of the interface are in `messages`.
+
+## license
+
+the code is under the [mit license](LICENSE).
+
+<br>
+
+<div align="center">
+
+<sub>-- imagine, code, create, inspire --</sub>
+
+&nbsp;
+
+</div>
