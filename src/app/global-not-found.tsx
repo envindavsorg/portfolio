@@ -1,20 +1,32 @@
+import "./globals.css";
+
 import type { Metadata } from "next";
 
-import "./globals.css";
-import { NotFoundContent } from "@/components/layout/NotFoundContent";
-import { RootDocument } from "@/components/layout/RootDocument";
+import { CONTENT, NAME, PATHS } from "@/content";
+import { fontVariables } from "@/fonts";
 
 export const metadata: Metadata = {
-  description: "Cette page n'existe pas.",
-  title: "404 - Page introuvable",
+  robots: { index: false },
+  title: `404 — ${NAME}`,
 };
 
-// 404 global (URLs ne correspondant à aucune route) — requis car le projet
-// utilise plusieurs root layouts ((fr)/ et en/), il porte donc son propre html.
-const GlobalNotFound = () => (
-  <RootDocument locale="fr">
-    <NotFoundContent />
-  </RootDocument>
+/** Une seule page d'erreur pour les deux langues : l'adresse ne dit pas laquelle afficher. */
+const NotFound = () => (
+  <html className={fontVariables} lang="fr">
+    <body>
+      <main className="dots flex min-h-svh flex-col items-center justify-center gap-8 p-3 text-center lowercase">
+        <h1 className="text-5xl">404</h1>
+        {(["fr", "en"] as const).map((locale) => (
+          <div className="space-y-3" key={locale} lang={locale}>
+            <p>{CONTENT[locale].notFound}</p>
+            <a className="button" href={PATHS[locale]}>
+              {CONTENT[locale].back}
+            </a>
+          </div>
+        ))}
+      </main>
+    </body>
+  </html>
 );
 
-export default GlobalNotFound;
+export default NotFound;

@@ -51,3 +51,7 @@ next-env.d.ts
 # artefacts Playwright
 test-results/
 playwright-report/
+
+# sorties du build et de Cloudflare
+/out
+/.wrangler

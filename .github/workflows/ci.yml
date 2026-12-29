@@ -1,8 +1,5 @@
-# Vérifications automatiques : types, lint, format, tests unitaires, build et
-# tests de bout en bout.
-#
-# Les suites Vitest et Playwright existaient sans que rien ne les exécute : des
-# tests qui ne tournent jamais ne protègent de rien.
+# Types, lint, build, puis la page testée dans un vrai navigateur, servie par le
+# serveur local de Cloudflare.
 
 name: CI
 
@@ -15,85 +12,23 @@ concurrency:
   cancel-in-progress: true
   group: ci-${{ github.ref }}
 
-env:
-  # le build interroge l'API GitHub ; en CI le jeton est volontairement factice.
-  # Les actions serveur retombent sur des valeurs par défaut en cas d'échec, donc
-  # le build passe — et ce job vérifie au passage que cette tolérance tient.
-  GITHUB_API_TOKEN: ci-placeholder
+permissions:
+  contents: read
 
 jobs:
   checks:
-    name: types, lint, tests
+    name: types, lint, build, tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: pnpm/action-setup@v4
-
-      # `cache: pnpm` calcule sa clé depuis pnpm-lock.yaml, désormais versionné
       - uses: actions/setup-node@v4
         with:
           cache: pnpm
-          node-version: 22
-
-      # `--frozen-lockfile` : la CI installe EXACTEMENT ce que décrit le lockfile
-      # et échoue s'il ne correspond plus à package.json, au lieu de résoudre les
-      # versions à neuf et de tester autre chose que ce qui sera déployé
+          node-version-file: .node-version
       - run: pnpm install --frozen-lockfile
-
-      # `pnpm types` ne déclenche pas la compilation i18n, et src/paraglide/ est
-      # généré : sans cette étape, tsc échoue sur des imports introuvables
-      - name: Compile i18n messages
-        run: pnpm i18n:compile
-
-      - name: Type check
-        run: pnpm types
-
-      # `biome check` couvre lint, formatage et assistants en une passe : deux
-      # étapes séparées relanceraient l'analyse pour rien
-      - name: Lint & format
-        run: pnpm check
-
-      - name: Unit tests
-        run: pnpm test
-
-  e2e:
-    name: end-to-end
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      # `cache: pnpm` calcule sa clé depuis pnpm-lock.yaml, désormais versionné
-      - uses: actions/setup-node@v4
-        with:
-          cache: pnpm
-          node-version: 22
-
-      # `--frozen-lockfile` : la CI installe EXACTEMENT ce que décrit le lockfile
-      # et échoue s'il ne correspond plus à package.json, au lieu de résoudre les
-      # versions à neuf et de tester autre chose que ce qui sera déployé
-      - run: pnpm install --frozen-lockfile
-
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
-
-      # Playwright démarre lui-même `pnpm preview` (build + serve), mais un build
-      # séparé donne un échec lisible quand c'est la compilation qui casse
-      - name: Build
-        run: pnpm build
-
-      - name: End-to-end tests
-        env:
-          # le build vient d'être fait : inutile de le refaire dans le webServer
-          PLAYWRIGHT_WEB_SERVER: pnpm exec next start -p 1408
-        run: pnpm test:e2e
-
-      - if: ${{ !cancelled() }}
-        name: Upload report
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 7
+      - run: pnpm types
+      - run: pnpm check
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test

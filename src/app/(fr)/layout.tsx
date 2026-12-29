@@ -1,26 +1,15 @@
-import type { Metadata, Viewport } from "next";
-import type React from "react";
-
 import "../globals.css";
-import { RootDocument } from "@/components/layout/RootDocument";
-import { META_THEME_COLORS } from "@/data/theme";
-import { createRootMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = createRootMetadata("fr");
+import type { ReactNode } from "react";
 
-export const viewport: Viewport = {
-  initialScale: 1,
-  themeColor: META_THEME_COLORS.light,
-  viewportFit: "cover",
-  width: "device-width",
-};
+import { createMetadata, Document } from "@/components/Document";
 
-interface RootLayoutProps {
-  children: React.ReactNode;
-}
+export { viewport } from "@/components/Document";
 
-const RootLayout = ({ children }: RootLayoutProps) => (
-  <RootDocument locale="fr">{children}</RootDocument>
+export const metadata = createMetadata("fr");
+
+const Layout = ({ children }: { children: ReactNode }) => (
+  <Document locale="fr">{children}</Document>
 );
 
-export default RootLayout;
+export default Layout;

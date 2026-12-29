@@ -1,727 +1,258 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@plugin "@tailwindcss/typography";
-
-/**
- * `dark:` suit la CLASSE posée par next-themes, pas le système.
- *
- * Tailwind 4 branche par défaut cette variante sur `prefers-color-scheme`. Le
- * site, lui, bascule par la classe `.dark` : toutes les utilités `dark:`
- * obéissaient donc au réglage de l'OS et ignoraient le bouton de thème. Thème
- * sombre choisi sur un système clair, les jetons Shiki gardaient leur couleur
- * claire sur fond sombre — 1,28:1 mesuré dans un bloc de code.
- */
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme inline {
-  /**
-   * Le site est tracé à l'équerre. Les rayons « moyens » tombent à zéro ici,
-   * à la source : champs, onglets, menus, boîtes de dialogue, cartes et blocs
-   * de code suivent les boutons sans qu'un seul composant change.
-   *
-   * `rounded-full` échappe à cette échelle, donc il a été RETIRÉ à la main des
-   * étiquettes, du portrait, des points et des curseurs : plus rien n'est rond
-   * hors de `src/registry/`, dont les composants distribués gardent leur
-   * propre dessin. `src/lib/square-corners.test.ts` refuse son retour.
-   */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-
-  --color-theme: var(--theme);
-  --color-background: var(--background);
-  --color-canvas: var(--canvas);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover-border: var(--popover-border);
-  --color-accent: var(--accent);
-  --color-accent2: var(--accent2);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-edge: var(--edge);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-info: var(--info);
-  --color-warning: var(--warning);
-  --color-success: var(--success);
-  --color-destructive: var(--destructive);
-  --color-link: var(--link);
-  --color-code: var(--code);
-  --color-code-foreground: var(--code-foreground);
-  --color-code-number: var(--code-number);
-  --color-code-highlight: var(--code-highlight);
-  --color-selection: var(--selection);
-  --color-selection-foreground: var(--selection-foreground);
-  --shadow-popover: var(--shadow-popover);
-
-  /* fonts */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-pixel-square: var(--font-geist-pixel-square);
-  --font-pixel-grid: var(--font-geist-pixel-grid);
-  --font-pixel-circle: var(--font-geist-pixel-circle);
-  --font-pixel-triangle: var(--font-geist-pixel-triangle);
-  --font-pixel-line: var(--font-geist-pixel-line);
-
-  /* animations */
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  --animate-fade-in: fade-in var(--tw-duration, 200ms) ease-out;
-  --animate-collapsible-fade-down:
-    collapsible-down var(--tw-duration, 200ms) ease-out,
-    fade-in var(--tw-duration, 200ms) ease-out;
-
-  @keyframes fade-out {
-    from {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-    }
-  }
-
-  --animate-fade-out: fade-out var(--tw-duration, 200ms) ease-out;
-  --animate-collapsible-fade-up:
-    collapsible-up var(--tw-duration, 200ms) ease-out,
-    fade-out var(--tw-duration, 200ms) ease-out;
-}
 
 :root {
   color-scheme: light dark;
 
-  /**
-   * Le fond réellement peint par le document.
-   *
-   * Ni html ni body ne portaient de background-color : le fond venait du canevas
-   * de l'agent utilisateur via color-scheme. Conséquence, axe ne peut PAS
-   * résoudre le fond en thème sombre — il rapporte du blanc alors que le
-   * document porte la classe `dark`, ce qui rend tout scan de contraste en
-   * sombre inexploitable. C'est le symptôme décrit sans explication en tête de
-   * e2e/a11y.spec.ts.
-   *
-   * La valeur reprend EXACTEMENT les couleurs de canevas actuelles plutôt que
-   * `--background` : peindre le jeton du site changerait le fond clair de
-   * #ffffff au beige #faf9f6 et ferait disparaître les cartes `bg-background`
-   * qui s'en détachent. Débloquer une mesure ne doit pas redessiner le site.
-   */
   --canvas: #ffffff;
-
+  --panel: #faf9f6;
+  --foreground: #141413;
+  --muted: #65656f;
+  --edge: #ebebeb;
   --theme: #306fdb;
-  --background: oklch(0.982 0.004 91.446);
-  --foreground: oklch(0.191 0.002 106.586);
-  --primary: oklch(0.191 0.002 106.586);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.191 0.002 106.586);
-  --muted: oklch(0.967 0.001 286.375);
-  /**
-   * Un cran plus sombre que le zinc-500 d'origine (0.552), en clair seulement.
-   *
-   * #71717b tenait 4,83:1 sur le canevas mais 4,39:1 sur `--accent`, le fond
-   * que prennent les lignes de liste au survol ET au focus — état qu'axe ne
-   * scanne jamais. #65656f mesure 5,76 sur le canevas, 5,47 sur `--background`
-   * et 5,24 sur `--accent`. Le sombre a de la marge (5,68:1 au pire) et ne
-   * bouge pas.
-   */
-  --muted-foreground: oklch(0.51 0.016 285.938);
-  --card: oklch(0.982 0.004 91.446);
-  --card-foreground: oklch(0.191 0.002 106.586);
-  --popover: oklch(0.982 0.004 91.446);
-  --popover-foreground: oklch(0.191 0.002 106.586);
-  --popover-border: color-mix(
-    in oklab,
-    var(--color-black) 15%,
-    transparent
-  );
-  --accent: oklch(0.967 0.001 286.375);
-  /**
-   * Le fond de survol des lignes (`hover:bg-accent2`, douze emplois).
-   *
-   * En clair il ne PEUT PAS foncer : l'accent #306fdb mesure 4,51:1 sur ce
-   * fond (#f9f9fa) et plusieurs lignes portent du texte `text-theme`. Un point
-   * de plus et ce texte passe sous 4,5:1. Le survol clair doit donc être porté
-   * par autre chose que le fond (soulignement, chevron), pas par ce jeton. Le
-   * sombre avait de la marge : voir `.dark`.
-   */
-  --accent2: color-mix(in oklab, var(--accent) 50%, transparent);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --border: oklch(0.92 0.004 286.32);
-  --edge: color-mix(in oklab, var(--border) 64%, var(--background));
-  --input: oklch(0.92 0.004 286.32);
-  /**
-   * L'anneau de focus prend la couleur d'accent, dans les deux thèmes.
-   *
-   * Il était gris : #9f9fa9 sur blanc = 2,62:1, et les liens — qui ne portent
-   * aucune classe de focus — héritaient de `outline-ring/50`, soit 1,55:1 en
-   * clair et 1,88:1 en sombre. WCAG 1.4.11 demande 3:1 à un indicateur de
-   * focus. L'accent mesure 4,75:1 sur le canevas clair et 13,88:1 sur le
-   * sombre (4,32:1 au pire, sur un fond `--accent`).
-   */
-  --ring: var(--theme);
-  --info: oklch(0.67 0.17 244.98);
-  /**
-   * `--warning` n'existait pas, et `--info` n'était déclaré qu'ici — donc en
-   * thème sombre l'encart « à noter » aurait hérité de la valeur claire.
-   *
-   * Ces accents ne colorent qu'une bordure et une icône, jamais du texte
-   * porteur d'information : le seuil applicable est celui d'un composant
-   * d'interface, 3:1, et non 4,5:1.
-   */
-  --warning: oklch(0.68 0.16 62);
-  --success: oklch(0.723 0.219 149.579);
-  --destructive: var(--color-red-600);
-  --link: oklch(0.488 0.243 264.376);
-  --code: oklch(0.985 0 0);
-  --code-foreground: oklch(0.191 0.002 106.586);
-  --code-number: oklch(0.705 0.015 286.067);
-  --code-highlight: oklch(0.967 0.001 286.375);
-  /**
-   * La sélection est une teinte de l'accent, pas une inversion noir/blanc.
-   *
-   * Le mélange se fait avec `--canvas` et non avec `transparent` : `::selection`
-   * remplace le fond, il ne se superpose pas, donc une couleur translucide
-   * donnerait un rendu différent selon ce qu'il y a dessous. Texte sélectionné :
-   * 13,27:1 en clair (#141413 sur #cadcf9), 10,27:1 en sombre (#faf9f6 sur
-   * #433c38). `.dark` n'a rien à redéclarer — les deux jetons suivent `--theme`,
-   * `--canvas` et `--foreground`.
-   */
-  --selection: color-mix(in oklab, var(--theme) 25%, var(--canvas));
-  --selection-foreground: var(--foreground);
-  /* 0.25 d'opacité posait une ombre de fenêtre système sous un panneau beige ;
-     le sombre garde 0.5, sur #121212 une ombre plus légère ne se voit pas */
-  --shadow-popover: 0 8px 30px rgba(0, 0, 0, 0.12);
-  /**
-   * Le curseur de défilement était peint en `--border` : 1,27:1 sur le canevas
-   * clair, 1,26:1 sur le sombre — présent, mais introuvable dans un bloc de code
-   * ou la palette. Un quart de `--foreground` donne 1,74:1 et 2,15:1 : il se
-   * repère sans devenir un élément du décor.
-   */
-  --scroll-thumb: color-mix(
-    in oklab,
-    var(--foreground) 25%,
-    transparent
-  );
 }
 
-.dark {
-  --theme: #fad7c1;
-  --background: oklch(0.191 0.002 106.586);
-  --foreground: oklch(0.982 0.004 91.446);
-  --primary: oklch(0.37 0.013 285.805);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --popover-border: oklch(0.37 0.013 285.805);
-  --accent: oklch(0.274 0.006 286.033);
-  /* 20 % donnait #161616 sur #121212, soit 1,04:1 : un survol que personne
-     ne voit. Le sombre a la marge que le clair n'a pas. */
-  --accent2: color-mix(in oklab, var(--accent) 45%, transparent);
-  --accent-foreground: oklch(0.985 0 0);
-  --border: oklch(0.274 0.006 286.033);
-  --input: oklch(0.274 0.006 286.033);
-  --ring: var(--theme);
-  --info: oklch(0.75 0.14 244.98);
-  --warning: oklch(0.79 0.14 62);
-  --success: oklch(0.723 0.219 149.579);
-  --destructive: var(--color-red-300);
-  --link: oklch(0.623 0.214 259.815);
-  --code: oklch(0.21 0.006 285.885);
-  --code-foreground: oklch(0.985 0 0);
-  --code-number: oklch(0.552 0.016 285.938);
-  --code-highlight: oklch(0.274 0.006 286.033);
-  --shadow-popover: 0 0 24px rgba(0, 0, 0, 0.5);
-}
-
-.dark {
-  color-scheme: dark;
-
-  /* le canevas sombre de Chromium, repris tel quel */
-  --canvas: #121212;
-}
-
-.light {
-  color-scheme: light;
-}
-
-@utility no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #121212;
+    --panel: #191918;
+    --foreground: #faf9f6;
+    --muted: #9f9fa9;
+    --edge: #232325;
+    --theme: #fad7c1;
   }
 }
 
-@utility screen-line-before {
-  @apply relative before:absolute before:top-0 before:-left-[100vw];
-  @apply before:-z-1 before:h-[0.5px] before:w-[200vw] before:bg-edge;
-}
-
-@utility screen-line-after {
-  @apply relative after:absolute after:bottom-0 after:-left-[100vw];
-  @apply after:-z-1 after:h-[0.5px] after:w-[200vw] after:bg-edge;
-}
-
-/**
- * Quatre équerres aux coins d'une boîte, comme les repères d'un plan.
- *
- * Huit dégradés unis, deux par coin, posés sur la boîte de BORDURE : ils
- * tombent donc exactement sur le filet, pointillé ou non, sans un seul nœud de
- * plus dans le DOM et sans pseudo-élément — ceux du bouton restent libres pour
- * son reflet. La couleur de fond n'est pas touchée (`background-color` et
- * `background-image` sont deux propriétés), mais un `bg-linear-*` ou un
- * `bg-none` posé sur la même boîte remplace les équerres.
- *
- * `--bracket` règle leur longueur, `--bracket-color` leur couleur (par défaut
- * celle du texte) : un survol change la variable, pas la règle.
- */
-@utility corner-brackets {
-  --bracket-stroke: linear-gradient(
-    var(--bracket-color, currentColor),
-    var(--bracket-color, currentColor)
-  );
-  background-image:
-    var(--bracket-stroke), var(--bracket-stroke),
-    var(--bracket-stroke), var(--bracket-stroke),
-    var(--bracket-stroke), var(--bracket-stroke),
-    var(--bracket-stroke), var(--bracket-stroke);
-  background-origin: var(--bracket-origin, border-box);
-  background-position:
-    top left,
-    top left,
-    top right,
-    top right,
-    bottom left,
-    bottom left,
-    bottom right,
-    bottom right;
-  background-repeat: no-repeat;
-  background-size:
-    var(--bracket, 7px) 1px,
-    1px var(--bracket, 7px),
-    var(--bracket, 7px) 1px,
-    1px var(--bracket, 7px),
-    var(--bracket, 7px) 1px,
-    1px var(--bracket, 7px),
-    var(--bracket, 7px) 1px,
-    1px var(--bracket, 7px);
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-edge: var(--edge);
+  --color-theme: var(--theme);
 }
 
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    @apply border-border outline-ring;
+  /* sur les deux : posé sur body seul, il remonte à la fenêtre et ne coupe rien */
+  html,
+  body {
+    overflow-x: clip;
   }
 
-  /**
-   * Un seul anneau de focus pour tout le site.
-   *
-   * Sans cette règle, tout ce qui n'est pas un `Button` (liens, fil d'Ariane,
-   * blocs de code défilables) gardait le `outline: auto 1px` du navigateur.
-   * Elle vit dans `@layer base` exprès : une utilité (`outline-none`,
-   * `outline-hidden`) l'emporte toujours, donc un composant qui dessine son
-   * propre indicateur n'en reçoit pas deux.
-   */
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+  body {
+    background: var(--canvas);
+    color: var(--foreground);
+    font-family: var(--font-square);
+    padding-inline: 0.5rem;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    @apply bg-selection text-selection-foreground;
+    background: color-mix(in oklab, var(--theme) 25%, var(--canvas));
   }
 
-  body {
-    /* peint explicitement : sans cela le fond n'existe que dans le canevas de
-       l'agent utilisateur, invisible pour un outil d'audit */
-    background-color: var(--canvas);
-    font-synthesis-weight: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  :focus-visible {
+    outline: 2px solid var(--theme);
+    outline-offset: 2px;
   }
 
-  ::-webkit-scrollbar {
-    width: 5px;
-  }
+  summary {
+    list-style: none;
 
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--scroll-thumb);
-    border-radius: 0;
-  }
-
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) transparent;
-  }
-
-  form {
-    @apply space-y-4;
-  }
-
-  [id] {
-    @apply scroll-mt-22;
-  }
-
-  ::view-transition-group(root) {
-    animation-duration: 0.8s;
-    animation-timing-function: linear(
-      0 0%,
-      0.1684 2.66%,
-      0.3165 5.49%,
-      0.446 8.52%,
-      0.5581 11.78%,
-      0.6535 15.29%,
-      0.7341 19.11%,
-      0.8011 23.3%,
-      0.8557 27.93%,
-      0.8962 32.68%,
-      0.9283 38.01%,
-      0.9529 44.08%,
-      0.9711 51.14%,
-      0.9833 59.06%,
-      0.9915 68.74%,
-      1 100%
-    );
-  }
-
-  ::view-transition-new(root) {
-    animation-name: reveal-light;
-  }
-
-  ::view-transition-old(root),
-  .dark::view-transition-old(root) {
-    animation: none;
-    z-index: -1;
-  }
-
-  .dark::view-transition-new(root) {
-    animation-name: reveal-dark;
-  }
-
-  /**
-   * Le balayage de thème dure 0,8 s et couvre tout l'écran.
-   *
-   * MotionConfig ne voit pas les transitions de vue : elles sont pilotées par le
-   * navigateur, pas par Motion. Sans cette règle, la seule animation vraiment
-   * envahissante du site restait la seule à ignorer la préférence.
-   */
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(root),
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation: none !important;
+    &::-webkit-details-marker {
+      display: none;
     }
   }
+}
 
-  @keyframes reveal-dark {
-    from {
-      clip-path: polygon(50% -71%, -50% 71%, -50% 71%, 50% -71%);
-    }
-    to {
-      clip-path: polygon(50% -71%, -50% 71%, 50% 171%, 171% 50%);
-    }
+/* Les filets du plan : ils traversent toute la fenêtre, pas seulement la colonne. */
+@utility rule-top {
+  position: relative;
+
+  &::before {
+    background: var(--edge);
+    content: "";
+    height: 1px;
+    left: -100vw;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 200vw;
   }
+}
 
-  @keyframes reveal-light {
-    from {
-      clip-path: polygon(171% 50%, 50% 171%, 50% 171%, 171% 50%);
-    }
-    to {
-      clip-path: polygon(171% 50%, 50% 171%, -50% 71%, 50% -71%);
-    }
+@utility rule-bottom {
+  position: relative;
+
+  &::after {
+    background: var(--edge);
+    bottom: 0;
+    content: "";
+    height: 1px;
+    left: -100vw;
+    pointer-events: none;
+    position: absolute;
+    width: 200vw;
   }
+}
 
-  .prose {
-    color: var(--muted-foreground) !important;
+/* Hachures d'un bord à l'autre de la fenêtre. */
+@utility hatch {
+  background:
+    repeating-linear-gradient(
+      315deg,
+      var(--edge) 0 1px,
+      transparent 0 50%
+    )
+    0 0 / 10px 10px;
+  margin-inline: calc(50% - 50vw);
+}
+
+@utility dots {
+  background:
+    radial-gradient(circle at center, transparent, var(--canvas) 70%),
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--foreground) 25%, transparent) 1px,
+      transparent 1px
+    )
+    center / 16px 16px;
+}
+
+/* Un bouton est une pièce du plan : filet pointillé, équerres aux quatre coins. */
+@utility button {
+  --corner: linear-gradient(currentColor, currentColor);
+
+  align-items: center;
+  background-image:
+    var(--corner), var(--corner), var(--corner), var(--corner),
+    var(--corner), var(--corner), var(--corner), var(--corner);
+  background-origin: border-box;
+  background-position:
+    0 0,
+    0 0,
+    100% 0,
+    100% 0,
+    0 100%,
+    0 100%,
+    100% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  background-size:
+    7px 1px,
+    1px 7px;
+  border: 1px dashed
+    color-mix(in oklab, var(--foreground) 35%, transparent);
+  display: inline-flex;
+  font-size: 0.875rem;
+  height: 2rem;
+  padding-inline: 1rem;
+
+  &:hover {
+    border-color: var(--foreground);
+    color: var(--theme);
   }
+}
 
-  /**
-   * Le corps de lecture (`Mdx`) porte une couleur plus dense que les lignes
-   * d'accroche, qui gardent `--muted-foreground`.
-   *
-   * `--muted-foreground` mesure 4,83:1 sur le fond clair : conforme, mais c'est
-   * la teinte d'une légende, pas celle d'un texte de plusieurs minutes. Le
-   * mélange reste en retrait des titres (`--foreground`) et passe à plus de
-   * 10:1 dans les deux thèmes. Il se mélange à `--canvas`, le fond réellement
-   * peint, et non à `--background`.
-   *
-   * La règle vit ICI et non en utilité : celle du dessus est `!important` dans
-   * `@layer base`, et un `!important` d'un calque plus tardif perd contre elle.
-   */
-  .prose[data-longform] {
-    color: color-mix(
+@utility button-full {
+  background-color: var(--foreground);
+  background-image: none;
+  border: 1px solid var(--foreground);
+  color: var(--canvas);
+
+  &:hover {
+    background-color: color-mix(
       in oklab,
-      var(--foreground) 78%,
+      var(--foreground) 85%,
       var(--canvas)
-    ) !important;
-  }
-
-  .prose,
-  .prose span,
-  .prose i {
-    font-weight: var(--font-weight-medium);
-    font-family: var(--font-geist-pixel-square);
-  }
-
-  .prose strong {
-    @apply text-theme!;
-  }
-
-  .prose span {
-    color: var(--color-foreground);
-  }
-
-  .prose i,
-  .prose ul li::marker {
-    color: var(--color-theme) !important;
+    );
+    color: var(--canvas);
   }
 }
 
-@layer components {
-  [data-rehype-pretty-code-figure] {
-    @apply relative text-code-foreground;
+@utility chevron {
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  flex-shrink: 0;
+  height: 0.6rem;
+  margin-inline: 0.5rem;
+  rotate: 45deg;
+  width: 0.6rem;
 
-    pre {
-      @apply overflow-x-auto p-3;
-    }
-
-    /* 13/14px : le code était à 16px sous un corps à 14px. Geist Mono à 14px
-       tient ~84 colonnes dans les 708px utiles, de quoi couvrir les 70 du dépôt
-       sans défilement horizontal. */
-    code {
-      @apply text-[13px] sm:text-sm normal-case;
-    }
-  }
-
-  [data-line] {
-    @apply py-0.5;
-  }
-
-  /**
-   * `font-mono` ICI, et pas seulement sur `code` : la règle `.prose span` du
-   * calque `base` atteint les spans de jetons de Shiki, et le `not-prose` de la
-   * figure n'arrête pas un sélecteur descendant ordinaire. Le code coloré
-   * sortait donc en PixelSquare, police proportionnelle (i = 6px, m = 12px) —
-   * alors que le code en ligne et les blocs de commande, sans span, restaient
-   * en Geist Mono. Deux polices de code sur la même page, et plus aucun
-   * alignement de colonnes. Le calque `components` l'emporte sur `base`.
-   */
-  [data-line] span {
-    @apply font-mono text-(--shiki-light) dark:text-(--shiki-dark);
-  }
-
-  /**
-   * Mise en évidence des lignes de code.
-   *
-   * rehype-pretty-code émet DÉJÀ `data-highlighted-line`,
-   * `data-highlighted-chars` et les identifiants de diff : il comprend `{1,3-4}`,
-   * `// [!code highlight]`, `// [!code ++]`, `// [!code --]` et `/mot/` dans la
-   * clôture. Rien ne les consommait — tout se rendait en code ordinaire.
-   *
-   * Que la fonctionnalité ait été amorcée puis abandonnée se lit dans le code :
-   * `--code-highlight` est défini pour les deux thèmes et exporté en
-   * `--color-code-highlight`, et AUCUNE règle ne l'utilisait.
-   *
-   * Tout est en CSS pur, dans le calque `components` existant. La barre d'accent
-   * à gauche est ce qui distingue une ligne mise en évidence quand le fond seul
-   * ne suffit pas — en impression, ou pour qui distingue mal les teintes.
-   */
-  [data-highlighted-line] {
-    @apply bg-code-highlight;
-    box-shadow: inset 2px 0 0 0 var(--color-theme);
-  }
-
-  [data-highlighted-chars] {
-    @apply rounded-sm bg-code-highlight px-1 py-0.5;
-  }
-
-  /* les diffs : la couleur ne porte JAMAIS l'information seule, le marqueur
-     +/- reste lisible en niveaux de gris comme pour un daltonien */
-  [data-line][class*="diff"]::before {
-    @apply inline-block w-3 select-none;
-  }
-
-  [data-line].diff.add {
-    @apply bg-emerald-500/12;
-  }
-
-  [data-line].diff.add::before {
-    content: "+";
-    @apply text-emerald-700 dark:text-emerald-400;
-  }
-
-  [data-line].diff.remove {
-    @apply bg-rose-500/12;
-  }
-
-  [data-line].diff.remove::before {
-    content: "−";
-    @apply text-rose-700 dark:text-rose-400;
-  }
-
-  /* `[!code focus]` : le reste du bloc s'atténue, et redevient net au survol,
-     sinon un extrait long devient illisible pour qui veut le contexte */
-  [data-rehype-pretty-code-figure]:has([data-focused])
-    [data-line]:not([data-focused]) {
-    @apply opacity-40 transition-opacity;
-  }
-
-  [data-rehype-pretty-code-figure]:hover
-    [data-line]:not([data-focused]) {
-    @apply opacity-100;
-  }
-
-  [data-rehype-pretty-code-title] {
-    @apply flex items-center gap-x-3 [&_svg]:size-5 px-2 py-1 text-sm sm:text-base h-8 mb-2;
-  }
-
-  [data-line-numbers] {
-    counter-reset: line;
-  }
-
-  [data-line-numbers] > [data-line]::before {
-    counter-increment: line;
-    content: counter(line);
-    @apply sticky left-0 inline-block w-8 pr-4 text-end text-sm text-code-number;
+  details[open] & {
+    rotate: 225deg;
   }
 }
 
-/**
- * Feuille d'impression.
- *
- * Le fichier n'en contenait AUCUNE : imprimer une page du site sortait la
- * navbar, le pied de page, les particules et un fond sombre sur du papier. Le
- * bloc est volontairement hors de tout `@layer` et en fin de fichier — les
- * règles non calquées l'emportent sur `@layer base` et `@layer components`, et
- * à spécificité égale la dernière gagne, y compris contre `.dark`.
- */
+/* Toutes les animations sont ici, et aucune ne joue si le visiteur n'en veut pas. */
+@media (prefers-reduced-motion: no-preference) {
+  .stroke {
+    animation: draw ease-in-out backwards;
+    stroke-dasharray: 1;
+  }
+
+  .pixel {
+    animation: pixel 0.65s step-end 5;
+  }
+
+  .flicker {
+    animation: flicker 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  5% {
+    opacity: 1;
+  }
+}
+
+@keyframes pixel {
+  0% {
+    font-family: var(--font-grid);
+  }
+
+  20% {
+    font-family: var(--font-circle);
+  }
+
+  40% {
+    font-family: var(--font-square);
+  }
+
+  60% {
+    font-family: var(--font-line);
+  }
+
+  80% {
+    font-family: var(--font-triangle);
+  }
+}
+
+@keyframes flicker {
+  to {
+    opacity: 0.12;
+  }
+}
+
 @media print {
-  @page {
-    margin: 14mm;
-  }
-
-  /* le thème sombre n'a pas de sens sur du papier : il vide les cartouches et
-     rend le texte illisible une fois imprimé en niveaux de gris */
-  :root,
-  .dark {
+  :root {
     --canvas: #ffffff;
-    --background: #ffffff;
     --foreground: #000000;
-    --muted-foreground: #333333;
+    --muted: #333333;
+    --theme: #000000;
   }
 
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
+  .hatch,
+  .dots,
+  header {
+    display: none;
   }
 
-  /* le chrome du site n'apporte rien sur papier. `header` en toutes lettres :
-     aucun élément ne porte `data-slot="navbar-wrapper"`, donc seul le menu
-     (`nav`) partait — le logo et les six boutons de la barre s'imprimaient en
-     tête du CV */
-  [data-slot="navbar-wrapper"],
-  header,
-  nav,
-  footer,
-  [data-slot="reading-progress"],
-  [data-slot="particles"],
-  canvas {
-    display: none !important;
-  }
-
-  /* une URL cliquable ne veut plus rien dire une fois imprimée : on la
-     développe à côté du libellé, mais seulement pour les liens du CV — le faire
-     partout noierait le texte sous des adresses */
-  [data-slot="cv-link"]::after {
-    content: " (" attr(href) ")";
-    font-size: 0.75em;
-    font-weight: 400;
-  }
-
-  /* une expérience coupée entre deux pages est exactement ce qu'un recruteur ne
-     doit pas avoir sous les yeux */
-  [data-slot="cv-entry"],
-  h2,
-  h3 {
-    break-inside: avoid;
-  }
-
-  h2,
-  h3 {
-    break-after: avoid;
-  }
-
-  /* --- pages de contenu ---------------------------------------------------
-     Tout ce qui sert à NAVIGUER n'a pas de sens sur du papier : sommaire,
-     pagination, boutons de partage, sujets, série, articles liés. Restent le
-     titre, la signature, le corps — et l'adresse de la page, rendue par
-     `WritingsByline` puisqu'une feuille CSS ne peut pas lire l'URL courante. */
-  [data-print="hide"] {
-    display: none !important;
-  }
-
-  /* un bloc de code défile horizontalement à l'écran ; sur papier il n'y a pas
-     de défilement, et la partie qui dépasse est simplement PERDUE — sans que
-     rien ne l'indique. Le retour à la ligne forcé est le seul moyen de ne pas
-     imprimer du code tronqué. */
-  pre,
-  pre code {
-    white-space: pre-wrap !important;
-    word-break: break-word;
-    overflow: visible !important;
-  }
-
-  pre,
-  figure,
-  [data-slot="callout"],
-  blockquote,
-  table {
-    break-inside: avoid;
-  }
-
-  /* une image ne doit pas dépasser la zone imprimable */
-  img,
-  svg {
-    max-width: 100% !important;
-    height: auto !important;
-  }
-
-  /* les pages de contenu occupent `min-h-svh` pour tenir la colonne à l'écran :
-     à l'impression, cette hauteur minimale ajoute une page blanche à la fin */
-  .min-h-svh {
-    min-height: 0 !important;
+  details::details-content {
+    content-visibility: visible;
   }
 }
