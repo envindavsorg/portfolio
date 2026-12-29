@@ -63,7 +63,7 @@ all the texts are in `src/content.ts`, in both languages. the resume is `public/
 
 ## deployment
 
-the site is a folder of files, served by cloudflare workers:
+the site is a folder of files, served by cloudflare workers. every push to `main` puts it online once the tests pass. to do it by hand:
 
 ```sh
 pnpm build

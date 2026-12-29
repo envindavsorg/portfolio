@@ -14,6 +14,9 @@ pnpm check     # biome ; pnpm fix corrige
 pnpm test      # Playwright sur out/ : lancer pnpm build avant
 ```
 
+Un push sur `main` met le site en ligne une fois les tests passés
+(`.github/workflows/ci.yml`). À la main : `pnpm build && pnpm exec wrangler deploy`.
+
 ## Où sont les choses
 
 - `src/content.ts` : tous les textes, dans les deux langues. Un texte changé d'un

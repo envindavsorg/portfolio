@@ -1,5 +1,8 @@
 # Types, lint, build, puis la page testée dans un vrai navigateur, servie par le
-# serveur local de Cloudflare.
+# serveur local de Cloudflare. Sur main, si tout passe, le site est mis en ligne.
+#
+# Deux secrets : CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_API_TOKEN (modèle « Edit
+# Cloudflare Workers »).
 
 name: CI
 
@@ -9,7 +12,8 @@ on:
   pull_request:
 
 concurrency:
-  cancel-in-progress: true
+  # jamais sur main : une mise en ligne ne doit pas être coupée en route
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
   group: ci-${{ github.ref }}
 
 permissions:
@@ -32,3 +36,33 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm test
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: site
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: deploy
+    needs: checks
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          node-version-file: .node-version
+      - run: pnpm install --frozen-lockfile
+      # les fichiers mis en ligne sont exactement ceux qui viennent d'être testés
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+      - run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
