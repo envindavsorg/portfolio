@@ -18,6 +18,80 @@ export interface Project {
   description: string;
 }
 
+/** Les technologies qui défilent, dans l'ordre. */
+export const STACK = [
+  { id: "html", name: "HTML5" },
+  { id: "css", name: "CSS" },
+  { id: "sass", name: "Sass" },
+  { id: "javascript", name: "JavaScript" },
+  { id: "typescript", name: "TypeScript" },
+  { id: "react", name: "React" },
+  { id: "nextjs", name: "Next.js" },
+  { id: "mongodb", name: "MongoDB" },
+  { id: "express", name: "Express" },
+  { id: "fastify", name: "Fastify" },
+  { id: "markdown", name: "Markdown" },
+  { id: "tailwind", name: "Tailwind CSS" },
+  { id: "vue", name: "Vue" },
+  { id: "pug", name: "Pug" },
+  { id: "git", name: "Git" },
+  { id: "nodejs", name: "Node.js" },
+  { id: "bun", name: "Bun" },
+  { id: "npm", name: "npm" },
+  { id: "pnpm", name: "pnpm" },
+  { id: "figma", name: "Figma" },
+  { id: "motion", name: "Framer Motion" },
+  { id: "postgresql", name: "PostgreSQL" },
+] as const;
+
+export type LogoId = (typeof STACK)[number]["id"];
+
+export interface Cert {
+  title: string;
+  logo: LogoId;
+  issuer: string;
+  /** AAAA-MM-JJ */
+  date: string;
+  image: string;
+  link: string;
+}
+
+export const CERTS: Cert[] = [
+  {
+    date: "2025-10-07",
+    image: "/certs/nextjs-pages-router-fundamentals.webp",
+    issuer: "Vercel",
+    link: "https://nextjs.org/learn/certificate?course=pages-router&user=99069&certId=pages-router-99069-1759826128639",
+    logo: "nextjs",
+    title: "Next.js Pages Router Fundamentals",
+  },
+  {
+    date: "2025-10-06",
+    image: "/certs/nextjs-app-router-fundamentals.webp",
+    issuer: "Vercel",
+    link: "https://nextjs.org/learn/certificate?course=dashboard-app&user=99069&certId=dashboard-app-99069-1759757715131",
+    logo: "nextjs",
+    title: "Next.js App Router Fundamentals",
+  },
+  {
+    date: "2025-10-03",
+    image: "/certs/nextjs-seo-fundamentals.webp",
+    issuer: "Vercel",
+    link: "https://nextjs.org/learn/certificate?course=seo&user=99069&certId=seo-99069-1759756935192",
+    logo: "nextjs",
+    title: "Next.js SEO Fundamentals",
+  },
+  {
+    date: "2025-10-03",
+    image: "/certs/react-foundations-for-nextjs.webp",
+    issuer: "Vercel",
+    link: "https://nextjs.org/learn/certificate?course=react-foundations&user=99069&certId=react-foundations-99069-1759825479876",
+    logo: "react",
+    title: "React Foundations for Next.js",
+  },
+];
+
+/** Dans `stack` et `certs`, *mot* le fait ressortir et _mot_ le met en couleur. */
 export interface Content {
   /** la page dans l'autre langue */
   other: { href: string; label: string; name: string };
@@ -32,6 +106,13 @@ export interface Content {
   career: { title: string; jobs: Job[] };
   projects: { title: string; items: Project[] };
   stack: { title: string; text: string };
+  certs: {
+    title: string;
+    lines: string[];
+    issuer: string;
+    issued: string;
+    view: string;
+  };
   links: string;
   source: string;
   notFound: string;
@@ -112,6 +193,16 @@ export const CONTENT: Record<Locale, Content> = {
       ],
       title: "my work experience",
     },
+    certs: {
+      issued: "issued",
+      issuer: "issuer",
+      lines: [
+        "technologies *evolve* fast, and staying up to date is essential",
+        "these *certifications* validate _my technical skills_ and demonstrate my commitment to *excellence* and continuous *learning* in modern web development",
+      ],
+      title: "my certifications",
+      view: "view the certification",
+    },
     cv: "resume (pdf, in french)",
     job: "senior full-stack developer",
     links: "contact and links",
@@ -142,7 +233,7 @@ export const CONTENT: Record<Locale, Content> = {
     skip: "skip to main content",
     source: "source code",
     stack: {
-      text: "from figma design to deployment: react, next.js and typescript on the front, node.js, express and fastify on the back, with mongodb or postgresql",
+      text: "full-stack developer specialized in the modern *JavaScript* ecosystem — from *Figma* design to deployment, through *React*, *Next.js*, *TypeScript* on the front and *Node.js*, *Express*, *Fastify* on the back, with *MongoDB* or *PostgreSQL*",
       title: "my tech stack",
     },
     tagline: "every little pixel counts",
@@ -211,6 +302,16 @@ export const CONTENT: Record<Locale, Content> = {
       ],
       title: "mes expériences pro",
     },
+    certs: {
+      issued: "obtenu",
+      issuer: "organisme",
+      lines: [
+        "les technologies *évoluent* rapidement, et rester à jour est essentiel",
+        "ces *certifications* valident _mes compétences techniques_ et démontrent mon engagement envers *l'excellence* et *l'apprentissage* continu dans le développement web moderne",
+      ],
+      title: "mes certifications",
+      view: "voir la certification",
+    },
     cv: "cv (pdf)",
     job: "développeur full-stack senior",
     links: "contact et liens",
@@ -241,7 +342,7 @@ export const CONTENT: Record<Locale, Content> = {
     skip: "aller au contenu principal",
     source: "code source",
     stack: {
-      text: "du design sur figma au déploiement\u00A0: react, next.js et typescript côté front, node.js, express et fastify côté back, avec mongodb ou postgresql",
+      text: "développeur full-stack spécialisé dans l'écosystème *JavaScript* moderne — de la conception *Figma* au déploiement, en passant par *React*, *Next.js*, *TypeScript* côté front et *Node.js*, *Express*, *Fastify* côté back, avec *MongoDB* ou *PostgreSQL*",
       title: "ma stack technique",
     },
     tagline: "chaque petit pixel compte",

@@ -18,6 +18,9 @@ pnpm test      # Playwright sur out/ : lancer pnpm build avant
 
 - `src/content.ts` : tous les textes, dans les deux langues. Un texte changé d'un
   côté se change de l'autre.
+  Dans les textes de `stack` et `certs`, `*mot*` ressort et `_mot_` est en couleur.
+- `src/components/Logos.tsx` : chaque logo, dessiné une fois, rappelé avec `<use>`.
+  En ajouter un : un `<symbol id="logo-…">` ici, une ligne dans `STACK`.
 - `src/components/Home.tsx` : la page. `Document.tsx` : `<html>`, métadonnées,
   données structurées.
 - `src/app/(fr)` et `src/app/en` : deux layouts racines, pour que `lang` soit juste.
@@ -31,7 +34,7 @@ pnpm test      # Playwright sur out/ : lancer pnpm build avant
   des pages exportées, et la CSP bloque les scripts. Un `"use client"` marcherait
   donc avec `pnpm dev` et pas en ligne. Chercher d'abord en CSS ou en HTML
   (`<details>`) ; sinon, retirer cette étape du build et ouvrir la CSP.
-- **Moins de 80 Kio au total** (53 aujourd'hui). `e2e/site.spec.ts` le mesure.
+- **Moins de 80 Kio au total** (71 aujourd'hui). `e2e/site.spec.ts` le mesure.
 - **Le nom change de police lettre par lettre.** Grid, Circle, Triangle et Line ne
   contiennent que les lettres de « florin cuzeac ». Square est la police du site,
   réduite au latin.

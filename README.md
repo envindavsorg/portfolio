@@ -31,8 +31,8 @@ who i am, where i worked and what i build.
 
 ## features
 
-- **no javascript** &nbsp; the page is plain html and css. the handwriting, the pixels of the name and the job details all work without a script.
-- **light** &nbsp; the whole page weighs about 50 kb, fonts and portrait included. the tests fail above 80.
+- **no javascript** &nbsp; the page is plain html and css. the handwriting, the pixels of the name, the moving logos and the details that unfold all work without a script.
+- **light** &nbsp; the whole page weighs about 70 kb, fonts and portrait included. the tests fail above 80.
 - **two languages** &nbsp; french at the root, english under `/en`.
 - **two themes** &nbsp; light or dark, like your system.
 - **accessible** &nbsp; the tests check both languages and both themes with axe, and fail when it finds a violation.

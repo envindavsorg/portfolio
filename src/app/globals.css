@@ -183,8 +183,56 @@
   }
 }
 
+.marquee-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.marquee-copy {
+  display: none;
+}
+
 /* Toutes les animations sont ici, et aucune ne joue si le visiteur n'en veut pas. */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
+  .marquee {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6rem calc(100% - 6rem),
+      transparent
+    );
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+    display: flex;
+    width: max-content;
+  }
+
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* l'espace final compte : les deux copies doivent faire la même largeur */
+  .marquee-list {
+    flex-wrap: nowrap;
+    padding-right: 0.75rem;
+  }
+
+  div.marquee-copy {
+    display: block;
+  }
+
+  ul.marquee-copy {
+    display: flex;
+  }
+
   .stroke {
     animation: draw ease-in-out backwards;
     stroke-dasharray: 1;
@@ -229,6 +277,12 @@
 
   80% {
     font-family: var(--font-triangle);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 

@@ -74,6 +74,34 @@ test("les missions se déplient", async ({ page }) => {
   await expect(mission).toBeVisible();
 });
 
+test("une certification se déplie sur son image", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const image = page.getByRole("img", { name: /SEO Fundamentals/u });
+  await expect(image).toBeHidden();
+  await page
+    .getByRole("heading", { name: "Next.js SEO Fundamentals" })
+    .click();
+  await expect(image).toBeVisible();
+  await expect(image).toHaveJSProperty("naturalWidth", 1472);
+});
+
+test("chaque logo est dessiné", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("list").filter({ hasText: "PostgreSQL" })
+  ).toHaveCount(1);
+  const missing = await page
+    .locator("use")
+    .evaluateAll((uses) =>
+      uses
+        .map((use) => use.getAttribute("href") ?? "")
+        .filter((href) => !document.querySelector(href))
+    );
+  expect(missing).toEqual([]);
+});
+
 test("les liens internes répondent", async ({ page, request }) => {
   await page.goto("/");
   const links = await page.locator("a[href^='/']").all();

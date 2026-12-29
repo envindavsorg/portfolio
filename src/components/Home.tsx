@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import {
   CITY,
   CONTENT,
@@ -13,45 +11,14 @@ import {
   SOURCE,
 } from "@/content";
 
+import { CertList } from "./Certs";
 import { Flicker } from "./Flicker";
 import { Greeting } from "./Greeting";
+import { Dashes, Divider, Section } from "./Layout";
+import { LogoSymbols } from "./Logos";
 import { Mark } from "./Mark";
 import { PixelName } from "./PixelName";
-
-const Divider = () => (
-  <div
-    aria-hidden="true"
-    className="rule-top rule-bottom hatch h-8"
-  />
-);
-
-const Dashes = ({ children }: { children: ReactNode }) => (
-  <p className="text-muted">
-    -- {children}
-    <span className="whitespace-nowrap">{"\u00A0"}--</span>
-  </p>
-);
-
-interface SectionProps {
-  children: ReactNode;
-  id: string;
-  title: string;
-}
-
-const Section = ({ children, id, title }: SectionProps) => (
-  <>
-    <section aria-labelledby={id}>
-      <h2
-        className="rule-bottom bg-panel px-3 py-1.5 text-2xl sm:text-3xl"
-        id={id}
-      >
-        {title}
-      </h2>
-      {children}
-    </section>
-    <Divider />
-  </>
-);
+import { StackLogos } from "./Stack";
 
 const JobRow = ({ job }: { job: Job }) => {
   const heading = (
@@ -128,6 +95,7 @@ export const Home = ({ locale }: { locale: Locale }) => {
       >
         {t.skip}
       </a>
+      <LogoSymbols />
 
       <header className="rule-bottom flex h-12 items-center justify-between px-3">
         <Mark />
@@ -216,6 +184,16 @@ export const Home = ({ locale }: { locale: Locale }) => {
           <div className="p-3">
             <Dashes>{t.stack.text}</Dashes>
           </div>
+          <StackLogos />
+        </Section>
+
+        <Section id="certs" title={t.certs.title}>
+          <div className="rule-bottom space-y-1.5 p-3">
+            {t.certs.lines.map((line) => (
+              <Dashes key={line}>{line}</Dashes>
+            ))}
+          </div>
+          <CertList locale={locale} />
         </Section>
       </main>
 
