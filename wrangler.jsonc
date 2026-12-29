@@ -3,5 +3,12 @@
   // Des fichiers et rien d'autre : Cloudflare sert ce que `pnpm build` laisse dans out/.
   "name": "cuzeacflorin",
   "compatibility_date": "2026-12-17",
+  // www aussi : l'ancien site y vivait, et sw.js doit y rester joignable
+  // pour désinstaller son service worker. L'adresse officielle est sans www.
+  "routes": [
+    { "pattern": "cuzeacflorin.fr", "custom_domain": true },
+    { "pattern": "www.cuzeacflorin.fr", "custom_domain": true }
+  ],
+  "workers_dev": false,
   "assets": { "directory": "./out", "not_found_handling": "404-page" }
 }

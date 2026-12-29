@@ -40,4 +40,6 @@ pnpm test      # Playwright sur out/ : lancer pnpm build avant
 - **Les liens `mailto:` sont entourés de `<!--email_off-->`** au build : sinon
   Cloudflare les brouille et compte sur un script pour les rétablir.
 - `public/og.png` est une capture du haut de la page : à refaire si elle change.
+- **Pas de `includeSubDomains` dans `_headers`.** L'option forcerait le HTTPS
+  sur tous les sous-domaines, pour deux ans, alors que ce site n'est pas seul dessus.
 - Pas de numéro de téléphone sur le site.
